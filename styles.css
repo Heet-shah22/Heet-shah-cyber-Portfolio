@@ -797,46 +797,116 @@ code {
   -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 100%);
 }
 
-/* Floating black bottom dock */
+/* Bottom navigation. The two labels share their grid cell, so a roll never shifts a link. */
 .pill-nav {
+  --dock-accent: #df7600;
   position: fixed;
-  left: 50%;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
   z-index: 820;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 6px;
+  bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 60fr 74fr 77fr 111fr 111fr 118fr;
+  width: min(561px, 100% - 24px);
+  padding: 5px;
   border-radius: 999px;
-  background: var(--pill);
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
-  max-width: calc(100% - 20px);
-  transition: opacity 0.24s, transform 0.28s var(--ease-out);
+  background: linear-gradient(180deg, #090909, #232323);
+  font: 400 16px/1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.037em;
+  transition: opacity .24s, transform .28s var(--ease-out);
 }
 .pill-nav[hidden] { display: none; }
-body.modal-open .pill-nav { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(16px); }
-
-.pill-slider {
-  position: absolute; top: 6px; left: 6px; height: calc(100% - 12px);
-  border-radius: 999px; background: rgba(255, 255, 255, 0.16);
-  pointer-events: none; z-index: 0;
-  transition: transform 0.35s var(--ease-out), width 0.35s var(--ease-out), opacity 0.2s; opacity: 0;
+body.modal-open .pill-nav {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(16px);
 }
-.pill-nav a,
-.pill-link-btn {
-  position: relative; z-index: 1;
-  text-decoration: none; border: 0; background: transparent;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 12.5px; font-weight: 600;
-  padding: 9px 13px; border-radius: 999px; white-space: nowrap; cursor: pointer;
-  transition: color 0.2s, background-color 0.2s;
+.pill-nav > :is(a,button) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .64em;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: inherit;
+  appearance: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: #eaeaea;
+  background: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color .2s ease;
 }
-.pill-nav a:hover, .pill-link-btn:hover { color: #FFFFFF; }
-.pill-nav a.is-active, .pill-link-btn.is-active { color: #FFFFFF; }
-.pill-link-btn.is-active { background: rgba(255, 255, 255, 0.16); }
-.pill-contact { background: var(--orange) !important; color: #FFFFFF !important; margin-left: 2px; }
-.pill-contact:hover { background: var(--orange-hover) !important; }
+.pill-nav .dock-home { width: 43px; max-width: 100%; }
+.dock-home svg { width: 1.45em; height: 1.18em; }
+.dock-chevron { width: .45em; height: .65em; }
+.pill-nav > :is([data-nav="reviews"], [data-dock-filter="networking"]) { padding-right: 1.15em; }
+.pill-nav > [data-dock-filter].is-active { color: var(--dock-accent); }
+.pill-nav > .pill-contact {
+  --travel: 100%;
+  --roll-time: .36s;
+  background: var(--dock-accent);
+  color: #fff;
+  font-size: 1.075em;
+}
+.pill-nav .pill-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, #d1d1d0, #ececeb);
+  opacity: var(--over, 0);
+  transition: opacity .12s ease-out;
+}
+.dock-roll {
+  position: relative;
+  display: grid;
+  place-items: center;
+  -webkit-text-stroke: .011em;
+  pointer-events: none;
+}
+.pill-contact .dock-roll > [aria-hidden] { font-size: .95em; }
+.dock-roll > span {
+  grid-area: 1 / 1;
+  transform: translateY(calc(var(--over, 0) * var(--travel, -100%)));
+  opacity: calc(1 - var(--over, 0));
+  transition: transform var(--roll-time, .48s) ease, opacity var(--roll-time, .48s) ease;
+}
+.dock-roll > [aria-hidden] {
+  transform: translateY(calc((var(--over, 0) - 1) * var(--travel, -100%)));
+  opacity: var(--over, 0);
+}
+.pill-nav > :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+.pill-nav > :is(:focus-visible, :active) { --over: 1; color: var(--dock-accent); }
+.pill-nav > .pill-contact:is(:focus-visible, :active) { color: #30302f; }
+@media (hover: hover) {
+  .pill-nav > :hover { --over: 1; color: var(--dock-accent); }
+  .pill-nav > .pill-contact:hover { color: #30302f; }
+}
+@media (max-width: 584px) {
+  .pill-nav {
+    grid-template-columns: 39fr 55fr 60fr 87fr 76fr 104fr;
+    width: calc(100% - 16px);
+    font-size: clamp(11px, 3.25vw, 16px);
+    padding: 4px;
+  }
+  .pill-nav > :is(a,button) { gap: .34em; min-height: 44px; }
+  .pill-nav > :is([data-nav="reviews"], [data-dock-filter="networking"]) { padding-right: .3em; }
+  .pill-nav > .pill-contact { font-size: 1em; }
+  .pill-nav .dock-home { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill-nav .dock-roll > span { transform: none; transition: none; }
+}
 
 /* ==========================================================================
    MODALS & TOAST
@@ -963,12 +1033,13 @@ body.modal-open .pill-nav { opacity: 0; pointer-events: none; transform: transla
 }
 @media (max-width: 720px) {
   .container { width: min(100% - 28px, 1220px); }
+  /* Keep the scrim within the mobile gutters so the fixed dock stays centered. */
+  .skills-visual-col::before { inset-inline: -14px; }
   .hero { padding: 68px 0 92px; }
   .hero-captions { flex-direction: column; text-align: center; gap: 4px; }
   .hero-centerpiece { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
   .hero-name-left, .hero-name-right { text-align: center; }
   .reviews-masonry { column-count: 1; }
-  .pill-nav a, .pill-link-btn { padding: 8px 10px; font-size: 11.5px; }
   .proj-nav-row { grid-template-columns: 1fr; }
   .proj-nav-btn, .proj-nav-btn.is-next { text-align: center; }
 }

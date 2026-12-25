@@ -716,7 +716,6 @@
     const topStrip = $("#topStrip");
     const progressEl = $("#scrollProgress");
     const homeDock = $("#homeDock");
-    const homeSlider = $("#homeDockSlider");
     const homeLinks = $$("a[data-nav]", homeDock);
 
     const hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
@@ -724,18 +723,13 @@
       window.gsap.registerPlugin(window.ScrollTrigger);
     }
 
-    let activeNav = "hero";
     function syncHomeDock(id) {
-      activeNav = id;
-      let target = null;
       homeLinks.forEach((a) => {
         const on = a.dataset.nav === id;
         a.classList.toggle("is-active", on);
-        if (on) { a.setAttribute("aria-current", "true"); target = a; }
+        if (on) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
-      if (target && !target.classList.contains("pill-contact")) moveSlider(homeSlider, homeDock, target);
-      else homeSlider.style.opacity = "0";
     }
     homeLinks.forEach((a) => a.addEventListener("click", () => syncHomeDock(a.dataset.nav)));
 
@@ -1079,7 +1073,6 @@
       lastResizeH = h;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        syncHomeDock(activeNav);
         buildCardScrollTrigger();
         scheduleUI();
       }, 120);
@@ -1099,7 +1092,6 @@
 
     buildCardScrollTrigger();
     scheduleUI();
-    setTimeout(() => syncHomeDock(activeNav), 80);
 
     // Recalculate once webfonts / layout settle
     if (document.fonts && document.fonts.ready) {
@@ -1233,9 +1225,11 @@
         b.classList.toggle("is-active", on);
         b.setAttribute("aria-selected", String(on));
       });
-      $$("[data-dock-filter]", portDock).forEach((b) =>
-        b.classList.toggle("is-active", b.dataset.dockFilter === filterId)
-      );
+      $$("[data-dock-filter]", portDock).forEach((b) => {
+        const selected = b.dataset.dockFilter === filterId;
+        b.classList.toggle("is-active", selected);
+        b.setAttribute("aria-pressed", String(selected));
+      });
       posFilterSlider();
       if (animate && !prefersReduced) {
         gridEl.classList.add("is-filtering");
@@ -1319,7 +1313,7 @@
         window.scrollTo(0, 0);
         setTimeout(() => { if (window.__remeasureFlight) window.__remeasureFlight(); }, 40);
       }
-      try { history.replaceState(null, "", "#hero"); } catch { /* ignore */ }
+      try { history.replaceState(null, "", targetId === "contact" ? "#contact" : "#hero"); } catch { /* ignore */ }
     }
 
     $("#openPortfolioBtn").addEventListener("click", openPortfolioWithTyping);

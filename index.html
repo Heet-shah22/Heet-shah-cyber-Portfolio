@@ -361,24 +361,53 @@
   <!-- Soft blurred gradient beneath the floating bottom dock -->
   <div class="dock-blur-scrim" aria-hidden="true"></div>
 
-  <!-- Floating black bottom pill navigation (switches cleanly between Home & Portfolio docks) -->
+  <!-- Floating navigation. Keep the IDs and filter keys in sync with app.js. -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="dockHouse" viewBox="0 0 28 23">
+      <path fill="currentColor" d="M.7 11 12.4 1a2.45 2.45 0 0 1 3.2 0l4.1 3.5V1.6c0-.6.4-1 1-1h2.1c.6 0 1 .4 1 1v6.3l3.5 3.1c.6.5.6 1 .2 1.5l-1 1.2c-.4.5-1 .5-1.5.1L14 4.5 3 13.8c-.5.4-1.1.4-1.5-.1l-1-1.2c-.4-.5-.4-1 .2-1.5ZM4.7 13.8 14 6l9.3 7.8v7.4c0 .8-.6 1.4-1.4 1.4h-6v-6.4h-3.8v6.4h-6c-.8 0-1.4-.6-1.4-1.4Z"/>
+    </symbol>
+  </svg>
   <nav class="pill-nav" id="homeDock" aria-label="Home navigation">
-    <span class="pill-slider" id="homeDockSlider" aria-hidden="true"></span>
-    <a href="#hero" data-nav="hero" class="is-active" aria-current="true">Home</a>
-    <a href="#skills" data-nav="skills">Skills</a>
-    <a href="#about" data-nav="about">About</a>
-    <a href="#reviews" data-nav="reviews">Reviews</a>
-    <button type="button" class="pill-link-btn" id="openPortfolioBtn">Portfolio</button>
-    <a href="#contact" data-nav="contact" class="pill-contact">Contact</a>
+    <a href="#hero" data-nav="hero" class="dock-home is-active" aria-label="Home" aria-current="true">
+      <svg aria-hidden="true" viewBox="0 0 28 23"><use href="#dockHouse"/></svg>
+    </a>
+    <a href="#skills" data-nav="skills">
+      <span class="dock-roll"><span>Skills</span><span aria-hidden="true">Skills</span></span>
+    </a>
+    <a href="#about" data-nav="about">
+      <span class="dock-roll"><span>About</span><span aria-hidden="true">About</span></span>
+    </a>
+    <button type="button" class="pill-link-btn" id="openPortfolioBtn">
+      <span class="dock-roll"><span>Portfolio</span><span aria-hidden="true">Portfolio</span></span>
+      <svg class="dock-chevron" aria-hidden="true" viewBox="0 0 9 13"><path d="m2 2 4.5 4.5L2 11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg>
+    </button>
+    <a href="#reviews" data-nav="reviews">
+      <span class="dock-roll"><span>Reviews</span><span aria-hidden="true">Reviews</span></span>
+    </a>
+    <a href="#contact" data-nav="contact" class="pill-contact">
+      <span class="dock-roll"><span>Contact me</span><span aria-hidden="true">Hello, it's me</span></span>
+    </a>
   </nav>
 
   <nav class="pill-nav" id="portfolioDock" aria-label="Portfolio category navigation" hidden>
-    <button type="button" class="pill-link-btn" id="dockHomeBtn">← Home</button>
-    <button type="button" class="pill-link-btn is-active" data-dock-filter="all">All</button>
-    <button type="button" class="pill-link-btn" data-dock-filter="cpp-oop">C++</button>
-    <button type="button" class="pill-link-btn" data-dock-filter="dsa">DSA</button>
-    <button type="button" class="pill-link-btn" data-dock-filter="networking">Network</button>
-    <button type="button" class="pill-link-btn pill-contact" id="dockContactBtn">Contact</button>
+    <button type="button" class="pill-link-btn dock-home" id="dockHomeBtn" aria-label="Home">
+      <svg aria-hidden="true" viewBox="0 0 28 23"><use href="#dockHouse"/></svg>
+    </button>
+    <button type="button" class="pill-link-btn is-active" data-dock-filter="all" aria-pressed="true">
+      <span class="dock-roll"><span>All</span><span aria-hidden="true">All</span></span>
+    </button>
+    <button type="button" class="pill-link-btn" data-dock-filter="cpp-oop" aria-pressed="false">
+      <span class="dock-roll"><span>C++</span><span aria-hidden="true">C++</span></span>
+    </button>
+    <button type="button" class="pill-link-btn" data-dock-filter="dsa" aria-pressed="false">
+      <span class="dock-roll"><span>DSA</span><span aria-hidden="true">DSA</span></span>
+    </button>
+    <button type="button" class="pill-link-btn" data-dock-filter="networking" aria-pressed="false">
+      <span class="dock-roll"><span>Network</span><span aria-hidden="true">Network</span></span>
+    </button>
+    <button type="button" class="pill-link-btn pill-contact" id="dockContactBtn">
+      <span class="dock-roll"><span>Contact me</span><span aria-hidden="true">Hello, it's me</span></span>
+    </button>
   </nav>
 
   <!-- Project detail modal -->
