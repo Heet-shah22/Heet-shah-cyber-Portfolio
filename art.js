@@ -2,7 +2,7 @@
    HEET SHAH — ORIGINAL NEUTRAL SVG WORK VISUALS & PORTRAIT FALLBACK
    ==========================================================================
    Used for project tiles (with animated CSS sheen/motion) and fallback when
-   heet-portrait.jpeg is absent. Does NOT touch local image assets.
+   heet-portrait.png is absent. Does NOT touch local image assets.
    ========================================================================== */
 
 window.PORTFOLIO_ART = {

@@ -25,7 +25,7 @@ window.PORTFOLIO_DATA = {
     leftCaption: "B.Tech CSE · Cyber Security & Forensics",
     rightCaption: "MIT-WPU, Pune · 2024–2028",
     /* Relative filenames ONLY — never alter byte assets from tooling */
-    portraitSrc: "heet-portrait.jpeg",
+    portraitSrc: "heet-portrait.png",
     portraitAlt: "Portrait of Heet Shah",
     signatureSrc: "heet-signature.webp",
     signatureAlt: "Handwritten signature of Heet",
