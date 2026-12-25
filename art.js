@@ -6,7 +6,7 @@
    ========================================================================== */
 
 window.PORTFOLIO_ART = {
-  projSpend: () => `<span class="proj-logo-frame" style="background:#03081b"><img class="proj-logo-img" src="spendwise-logo.jpg" alt="SpendWise — Smart Finance logo" width="1536" height="1024" decoding="async" /></span>`,
+  projSpend: () => `<span class="proj-logo-frame" style="background:#fff8ee"><img class="proj-logo-img" src="spendwise-logo.jpg" alt="SpendWise — Smart Finance logo" width="1536" height="1024" decoding="async" /></span>`,
   projPassword: () => `<span class="proj-logo-frame" style="background:#fef7ed"><img class="proj-logo-img" src="password-strength-logo.jpg" alt="Password Strength Checker logo" width="1536" height="1024" decoding="async" /></span>`,
   projTask: () => `<span class="proj-logo-frame" style="background:#f8f9f4"><img class="proj-logo-img" src="task-flow-studio-logo.jpg" alt="Task Flow Studio logo" width="1536" height="1024" decoding="async" /></span>`,
 
