@@ -1121,7 +1121,7 @@
 
     function populateGrid(filterId) {
       const list = filterId === "all" ? DATA.projects : DATA.projects.filter((p) => p.category === filterId);
-      statusEl.textContent = `Showing ${list.length} of ${DATA.projects.length} entries`;
+      statusEl.textContent = list.length === 1 ? "Showing 1 project" : `Showing ${list.length} projects`;
       gridEl.innerHTML = list
         .map(
           (p, i) => {
@@ -1281,6 +1281,11 @@
     const p = DATA.projects[idx];
     const prev = DATA.projects[(idx - 1 + DATA.projects.length) % DATA.projects.length];
     const next = DATA.projects[(idx + 1) % DATA.projects.length];
+    const hasLive = (() => {
+      if (typeof p.liveUrl !== "string" || !p.liveUrl.trim()) return false;
+      try { const u = new URL(p.liveUrl.trim()); return u.protocol === "https:" || u.protocol === "http:"; }
+      catch { return false; }
+    })();
     activeProjectId = id;
 
     $("#projModalCode").textContent = `${p.number} · ${p.categoryLabel}`;
@@ -1293,13 +1298,13 @@
         <div class="proj-info-box"><h4>Context</h4><p>${esc(p.context)}</p></div>
         <div class="proj-info-box"><h4>Focus / Challenge</h4><p>${esc(p.challenge)}</p></div>
       </div>
-      <div class="proj-info-box" style="margin-bottom:18px">
-        <h4>Editable Notes Checklist</h4>
+      ${p.notes && p.notes.length ? `<div class="proj-info-box" style="margin-bottom:18px">
+        <h4>Key Highlights</h4>
         <ul style="margin:6px 0 0;padding-left:18px;color:var(--ink-muted)">${p.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
-      </div>
+      </div>` : ""}
       <div class="btn-row" style="margin-top:0">
-        <button type="button" class="btn btn-orange btn-sm" id="projLinkBtn">${esc(p.linkLabel)}</button>
-        <button type="button" class="btn btn-light btn-sm" id="projAllBtn">All Work</button>
+        ${hasLive ? `<a class="btn btn-orange btn-sm" href="${esc(p.liveUrl.trim())}" target="_blank" rel="noopener noreferrer">${esc(p.linkLabel || "Visit Live Project ↗")}</a>` : ""}
+        <button type="button" class="btn btn-light btn-sm" id="projAllBtn">All Projects</button>
       </div>
       <div class="proj-nav-row">
         <button type="button" class="proj-nav-btn" data-jump="${esc(prev.id)}"><span>← Previous</span><strong>${esc(prev.title)}</strong></button>
@@ -1307,10 +1312,6 @@
         <button type="button" class="proj-nav-btn is-next" data-jump="${esc(next.id)}"><span>Next →</span><strong>${esc(next.title)}</strong></button>
       </div>
     `;
-    $("#projLinkBtn").addEventListener("click", () => {
-      if (p.liveUrl) window.open(p.liveUrl, "_blank", "noopener,noreferrer");
-      else { closeDialog($("#projectModal")); openInfoModal(`${p.title} — Editable Link`, p.linkNote, `portfolio/data.js → projects[${idx}].liveUrl`); }
-    });
     $("#projAllBtn").addEventListener("click", () => { activeProjectId = null; closeDialog($("#projectModal")); });
     $("#projMidClose").addEventListener("click", () => { activeProjectId = null; closeDialog($("#projectModal")); });
     $$("[data-jump]", $("#projModalBody")).forEach((b) => b.addEventListener("click", () => openProjectModal(b.dataset.jump)));

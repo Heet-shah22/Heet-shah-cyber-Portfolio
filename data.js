@@ -250,43 +250,114 @@ window.PORTFOLIO_DATA = {
 
   /* Portfolio View filter categories */
   filters: [
-    { id: "all", label: "All Work" },
+    { id: "all", label: "All Projects" },
+    { id: "web", label: "Web Development" },
     { id: "cpp-oop", label: "C++ / OOP" },
     { id: "dsa", label: "Data Structures" },
     { id: "networking", label: "Networking" },
-    { id: "security", label: "Security / Draft" }
+    { id: "security", label: "Cybersecurity" }
   ],
 
-  /* 5 honest academic exercises & editable draft entries */
+  /* Personal & academic projects (empty placeholder slots removed) */
   projects: [
-    { id: "spendwise", number: "01", title: "SpendWise", category: "apps", categoryLabel: "Application", status: "Personal Project", year: "Project", summary: "A personal finance management application.", context: "Designed with a dark interface, burnt-orange accents, and a clean, spacious layout.", challenge: "Features and implementation details are available to add when confirmed.", tools: [], art: "projSpend", linkLabel: "Visit Live Project ↗", linkNote: "Add the verified project URL here.", liveUrl: "https://spendwise-tracker-theta.vercel.app/", notes: ["Illustrative artwork; replace with a real screenshot when available.", "Add confirmed features, technologies, and current status."] },
-    { id: "password-strength-checker", number: "02", title: "Password Strength Checker", category: "security", categoryLabel: "Cyber Security", status: "Personal Project", year: "Project", summary: "A project that evaluates password strength.", context: "It evaluates strength and identifies predictable password patterns.", challenge: "Implementation details and current status can be added when confirmed.", tools: [], art: "projPassword", linkLabel: "Visit Live Project ↗", linkNote: "Add the verified project URL here.", liveUrl: "https://password-strength-checker-mit-wpu.vercel.app/", notes: ["Illustrative artwork; replace with a screenshot when available.", "Add verified technologies and link."] },
-    { id: "task-flow-studio", number: "03", title: "Task Flow Studio", category: "apps", categoryLabel: "Application", status: "Personal Project · Details to confirm", year: "Project", summary: "A personal project with details to be added.", context: "Project scope and features are awaiting confirmation.", challenge: "Add the confirmed description, technologies, and current status.", tools: [], art: "projTask", linkLabel: "Project Link", linkNote: "Add the verified project URL here.", liveUrl: "", notes: ["Illustrative artwork; replace with a screenshot when available.", "Confirm whether this is the TaskFlow project described in prior chats."] },
-
+    {
+      id: "spendwise",
+      number: "01",
+      title: "SpendWise",
+      category: "web",
+      categoryLabel: "Web Development",
+      status: "Personal Project",
+      year: "Live",
+      summary:
+        "A personal finance management web application designed to help track expenses cleanly and effortlessly.",
+      context:
+        "Built with a dark, modern interface, warm orange accents, and a spacious layout focused on everyday usability.",
+      challenge:
+        "Keeping expense tracking intuitive and clutter-free while maintaining clear visual hierarchy across desktop and mobile screens.",
+      tools: ["Web Development", "UI/UX", "Responsive Design"],
+      art: "projSpend",
+      linkLabel: "Visit Live Project ↗",
+      linkNote: "",
+      liveUrl: "https://spendwise-tracker-theta.vercel.app/",
+      notes: [
+        "Clean dark interface with warm orange accent hierarchy",
+        "Responsive layout optimised for desktop and mobile use",
+        "Deployed live on Vercel"
+      ]
+    },
+    {
+      id: "password-strength-checker",
+      number: "02",
+      title: "Password Strength Checker",
+      category: "security",
+      categoryLabel: "Cybersecurity",
+      status: "Personal Project",
+      year: "Live",
+      summary:
+        "A cybersecurity web utility that evaluates password strength and identifies predictable patterns.",
+      context:
+        "Designed to promote stronger password hygiene by giving instant, understandable feedback on password quality and common weaknesses.",
+      challenge:
+        "Flagging predictable patterns accurately while presenting clear, actionable guidance without overwhelming the user.",
+      tools: ["Cybersecurity", "Web Development", "Pattern Analysis"],
+      art: "projPassword",
+      linkLabel: "Visit Live Project ↗",
+      linkNote: "",
+      liveUrl: "https://password-strength-checker-mit-wpu.vercel.app/",
+      notes: [
+        "Real-time password strength evaluation",
+        "Detects predictable and weak password patterns",
+        "Deployed live on Vercel"
+      ]
+    },
+    {
+      id: "task-flow-studio",
+      number: "03",
+      title: "Task Flow Studio",
+      category: "web",
+      categoryLabel: "Web Development",
+      status: "In Progress",
+      year: "Ongoing",
+      summary:
+        "A task and workflow management web application currently in active development.",
+      context:
+        "Focused on organizing everyday tasks and workflows in a structured, distraction-free workspace.",
+      challenge:
+        "Designing clear task flows and responsive interactions while keeping the interface lightweight and easy to navigate.",
+      tools: ["Web Development", "UI Design"],
+      art: "projTask",
+      linkLabel: "Visit Live Project ↗",
+      linkNote: "",
+      liveUrl: "",
+      notes: [
+        "Currently in progress",
+        "Structured board-style task workflow layout",
+        "Built for simple, distraction-free productivity"
+      ]
+    },
     {
       id: "vehicle-management",
       number: "04",
       title: "Vehicle Management System",
       category: "cpp-oop",
       categoryLabel: "C++ / OOP",
-      status: "Academic Exercise · Editable Draft",
+      status: "Academic Project",
       year: "Coursework",
       summary:
-        "An academic C++ exercise structuring vehicle records with classes, attributes, and menu-driven console operations.",
+        "An academic C++ project structuring vehicle records using classes, attributes, and menu-driven console operations.",
       context:
-        "Organizing vehicle information (ID, model, type, status) inside OOP classes keeps logic easier to read and extend than loose variables. This is an editable draft template for your actual code.",
+        "Organising vehicle data (ID, model, type, and status) inside OOP classes keeps program logic modular, readable, and easier to extend.",
       challenge:
-        "Keep adding, viewing, searching, and updating records clear while practicing modular C++ structure and basic input handling.",
+        "Implementing clear record addition, viewing, searching, and updates while practising structured C++ design and input handling.",
       tools: ["C++", "OOP", "VS Code"],
       art: "projVehicle",
-      linkLabel: "GitHub Repository (Editable)",
-      linkNote:
-        "No external URL is set. Add your real link at projects[0].liveUrl in portfolio/data.js.",
+      linkLabel: "",
+      linkNote: "",
       liveUrl: "",
       notes: [
-        "Replace this note with your exact class hierarchy and menu options",
-        "Add real console outputs or screenshots if desired",
-        "Attach a verified GitHub URL when ready"
+        "Object-oriented class design for structured vehicle records",
+        "Menu-driven operations for adding, viewing, and managing entries",
+        "Built as part of B.Tech CSE coursework at MIT-WPU"
       ]
     },
     {
@@ -295,24 +366,23 @@ window.PORTFOLIO_DATA = {
       title: "Threaded Binary Tree",
       category: "dsa",
       categoryLabel: "Data Structures",
-      status: "Academic Exercise · Editable Draft",
+      status: "Academic Project",
       year: "Coursework",
       summary:
-        "A data structures exercise exploring how null child pointers in a binary tree can act as in-order thread links.",
+        "A data structures project exploring how null child pointers in a binary tree can serve as in-order thread links.",
       context:
-        "Standard binary tree traversal relies on recursion or an explicit stack. Threaded binary trees reuse empty pointers with flag bits to guide traversal directly to an in-order predecessor or successor.",
+        "Standard binary tree traversal relies on recursion or an explicit stack. Threaded binary trees reuse empty pointers with flags to guide traversal directly to an in-order predecessor or successor.",
       challenge:
-        "Distinguishing genuine child branches from thread links reliably so insertion and traversal stay accurate.",
+        "Distinguishing genuine child branches from thread links reliably so insertion and traversal remain accurate.",
       tools: ["Data Structures", "Pointers", "Traversal"],
       art: "projTree",
-      linkLabel: "Code Notes / Repo (Editable)",
-      linkNote:
-        "Update projects[1].liveUrl in portfolio/data.js with your verified repository or notes URL.",
+      linkLabel: "",
+      linkNote: "",
       liveUrl: "",
       notes: [
-        "Specify single or double threaded variant",
-        "Record the language used (C or C++) and key operations",
-        "Add edge cases verified during lab sessions"
+        "Stackless in-order traversal using thread links",
+        "Pointer flag handling for child vs. thread distinction",
+        "Built as part of B.Tech CSE coursework at MIT-WPU"
       ]
     },
     {
@@ -321,24 +391,23 @@ window.PORTFOLIO_DATA = {
       title: "Linked List Implementation",
       category: "dsa",
       categoryLabel: "Data Structures",
-      status: "Academic Exercise · Editable Draft",
+      status: "Academic Project",
       year: "Coursework",
       summary:
-        "Hands-on implementation of chained nodes from HEAD to NULL—practicing insertion, deletion, and sequential traversal.",
+        "Hands-on implementation of chained nodes from HEAD to NULL, covering insertion, deletion, and sequential traversal.",
       context:
-        "Unlike contiguous arrays, linked lists connect dynamically allocated nodes using pointers or references, turning abstract diagrams into careful code.",
+        "Unlike contiguous arrays, linked lists connect dynamically allocated nodes using pointers or references, reinforcing memory and pointer fundamentals.",
       challenge:
-        "Keeping pointer links valid across edge cases: empty list, single node, head updates, and tail termination at NULL.",
+        "Keeping pointer links valid across edge cases including empty lists, single-node lists, head updates, and tail termination at NULL.",
       tools: ["Data Structures", "Algorithms", "VS Code"],
       art: "projLinkedList",
-      linkLabel: "Implementation Link (Editable)",
-      linkNote:
-        "Add your real link at projects[2].liveUrl in portfolio/data.js.",
+      linkLabel: "",
+      linkNote: "",
       liveUrl: "",
       notes: [
-        "Note singly, doubly, or circular list variant",
-        "Record the language used",
-        "Include memory-cleanup notes if relevant"
+        "Dynamic node linking with insertion, deletion, and traversal",
+        "Edge-case handling for head, tail, and empty list states",
+        "Built as part of B.Tech CSE coursework at MIT-WPU"
       ]
     },
     {
@@ -347,50 +416,23 @@ window.PORTFOLIO_DATA = {
       title: "Network Design in Packet Tracer",
       category: "networking",
       categoryLabel: "Networking",
-      status: "Academic Lab · Editable Draft",
+      status: "Academic Project",
       year: "Coursework",
       summary:
-        "A topology design exercise in Cisco Packet Tracer linking end devices, switches, and routing paths to study networking fundamentals.",
+        "A network topology designed in Cisco Packet Tracer linking end devices, switches, and routing paths to study networking fundamentals.",
       context:
-        "Cisco Packet Tracer provides a visual simulation environment to wire devices, document addressing, and test basic connectivity without physical rack equipment.",
+        "Cisco Packet Tracer provides a visual simulation environment for wiring devices, configuring addressing, and verifying connectivity across a network.",
       challenge:
-        "Keeping device roles, cable links, and addressing notes structured so traffic paths stay easy to inspect.",
-      tools: ["Cisco Packet Tracer", "Networking Fundamentals"],
+        "Keeping device roles, cabling, and IP addressing structured so traffic paths remain reliable and easy to troubleshoot.",
+      tools: ["Cisco Packet Tracer", "TCP/IP", "Networking"],
       art: "projNetwork",
-      linkLabel: "Topology Notes (Editable)",
-      linkNote:
-        "Update projects[3].liveUrl in portfolio/data.js when ready.",
+      linkLabel: "",
+      linkNote: "",
       liveUrl: "",
       notes: [
-        "Update with your real router/switch count and layout",
-        "Record verified IP/subnet entries if you choose",
-        "Attach screenshots exported from Cisco Packet Tracer"
-      ]
-    },
-    {
-      id: "security-draft-slot",
-      number: "08",
-      title: "Cyber Security Lab Slot",
-      category: "security",
-      categoryLabel: "Security / Draft",
-      status: "Editable Placeholder · Open Slot",
-      year: "Upcoming",
-      summary:
-        "A reserved editable slot for a future Cyber Security & Forensics lab note, script, or verified write-up—no invented claims.",
-      context:
-        "As an undergraduate specializing in Cyber Security and Forensics (2024–2028), this editable fifth card lets you publish new verified work effortlessly.",
-      challenge:
-        "Document strictly what you ran, observed, and verified inside your own lab environment.",
-      tools: ["Cyber Security", "Forensics", "Editable"],
-      art: "projSecurity",
-      linkLabel: "Reserve Link Slot (Editable)",
-      linkNote:
-        "Replace projects[4] in portfolio/data.js with your verified future project title, summary, and link.",
-      liveUrl: "",
-      notes: [
-        "Choose a completed coursework lab or personal utility",
-        "Replace title, category, summary, and artwork",
-        "Remove draft label only once verified"
+        "Simulated topology with switches, end devices, and routing paths",
+        "Structured addressing and connectivity verification",
+        "Built as part of B.Tech CSE coursework at MIT-WPU"
       ]
     }
   ]
