@@ -7,7 +7,7 @@
 
 window.PORTFOLIO_ART = {
   projSpend: () => `<span class="proj-logo-frame" style="background:#03081b"><img class="proj-logo-img" src="spendwise-logo.jpg" alt="SpendWise — Smart Finance logo" width="1536" height="1024" decoding="async" /></span>`,
-  projPassword: () => `<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="420" fill="#dedfdb"/><path d="M320 70l115 45v90c0 73-45 121-115 152-70-31-115-79-115-152v-90z" fill="#202122"/><path d="M270 202l35 35 68-77" fill="none" stroke="#e95e20" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><text x="320" y="395" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#202122" letter-spacing="3">PASSWORD STRENGTH</text></svg>`,
+  projPassword: () => `<span class="proj-logo-frame" style="background:#050819"><img class="proj-logo-img" src="password-strength-logo.jpg" alt="Password Strength Checker logo" width="1536" height="1024" decoding="async" /></span>`,
   projTask: () => `<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="420" fill="#dedfdb"/><rect x="65" y="60" width="510" height="300" rx="24" fill="#202122"/><text x="95" y="105" fill="#f3f3ef" font-family="sans-serif" font-size="16" letter-spacing="3">TASK FLOW STUDIO</text><rect x="95" y="140" width="125" height="160" rx="12" fill="#f0f0eb"/><rect x="257" y="140" width="125" height="110" rx="12" fill="#e95e20"/><rect x="420" y="140" width="125" height="135" rx="12" fill="#f0f0eb"/><text x="95" y="337" fill="#bcbdb8" font-family="sans-serif" font-size="12">ILLUSTRATIVE PROJECT ART</text></svg>`,
 
   portraitPlaceholder: (uid = "fb") => `
