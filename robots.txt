@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heet-shah-cyber-portfolio.vercel.app/sitemap.xml
