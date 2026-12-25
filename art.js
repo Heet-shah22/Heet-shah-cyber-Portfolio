@@ -8,7 +8,7 @@
 window.PORTFOLIO_ART = {
   projSpend: () => `<span class="proj-logo-frame" style="background:#03081b"><img class="proj-logo-img" src="spendwise-logo.jpg" alt="SpendWise — Smart Finance logo" width="1536" height="1024" decoding="async" /></span>`,
   projPassword: () => `<span class="proj-logo-frame" style="background:#050819"><img class="proj-logo-img" src="password-strength-logo.jpg" alt="Password Strength Checker logo" width="1536" height="1024" decoding="async" /></span>`,
-  projTask: () => `<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="420" fill="#dedfdb"/><rect x="65" y="60" width="510" height="300" rx="24" fill="#202122"/><text x="95" y="105" fill="#f3f3ef" font-family="sans-serif" font-size="16" letter-spacing="3">TASK FLOW STUDIO</text><rect x="95" y="140" width="125" height="160" rx="12" fill="#f0f0eb"/><rect x="257" y="140" width="125" height="110" rx="12" fill="#e95e20"/><rect x="420" y="140" width="125" height="135" rx="12" fill="#f0f0eb"/><text x="95" y="337" fill="#bcbdb8" font-family="sans-serif" font-size="12">ILLUSTRATIVE PROJECT ART</text></svg>`,
+  projTask: () => `<span class="proj-logo-frame" style="background:#f8f9f4"><img class="proj-logo-img" src="task-flow-studio-logo.jpg" alt="Task Flow Studio logo" width="1536" height="1024" decoding="async" /></span>`,
 
   portraitPlaceholder: (uid = "fb") => `
     <svg viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Portrait placeholder HS for Heet Shah">
@@ -25,73 +25,11 @@ window.PORTFOLIO_ART = {
       <circle cx="336" cy="86" r="8" fill="#F25C19" class="art-pulse"/>
     </svg>`,
 
-  projVehicle: () => `
-    <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
-      <rect width="640" height="420" fill="#E9E9E6"/>
-      <g stroke="rgba(20,20,20,0.06)" stroke-width="1">
-        <path d="M0 70h640M0 140h640M0 210h640M0 280h640M0 350h640"/>
-        <path d="M80 0v420M160 0v420M240 0v420M320 0v420M400 0v420M480 0v420M560 0v420"/>
-      </g>
-      <rect x="58" y="48" width="268" height="128" rx="18" fill="#141414"/>
-      <text x="84" y="92" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#F25C19">class Vehicle {</text>
-      <text x="102" y="122" font-family="ui-monospace,Consolas,monospace" font-size="14" fill="#FFFFFF">id, model, status;</text>
-      <text x="84" y="152" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#F25C19">};</text>
-      <g class="art-float" transform="translate(148 206)">
-        <path d="M36 74 L74 26 H254 L302 74 H356 V112 H18 V74 Z" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
-        <path d="M88 36 H244 L276 70 H62 Z" fill="#E6E6E2"/>
-        <circle cx="94" cy="112" r="28" fill="#141414"/><circle cx="94" cy="112" r="10" fill="#F25C19"/>
-        <circle cx="274" cy="112" r="28" fill="#141414"/><circle cx="274" cy="112" r="10" fill="#F25C19"/>
-      </g>
-      <rect x="374" y="64" width="204" height="44" rx="22" fill="#FFFFFF" stroke="#DCDCD8"/>
-      <text x="476" y="91" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#141414">C++ · OOP · DRAFT</text>
-    </svg>`,
+  projVehicle: () => `<span class="proj-logo-frame" style="background:#fef7ed"><img class="proj-logo-img" src="vehicle-management-logo.jpg" alt="Vehicle Management System logo" width="1536" height="1024" decoding="async" /></span>`,
 
-  projTree: () => `
-    <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
-      <rect width="640" height="420" fill="#EBEBE8"/>
-      <g stroke="#141414" stroke-opacity="0.24" stroke-width="3">
-        <line x1="320" y1="92" x2="188" y2="206"/><line x1="320" y1="92" x2="452" y2="206"/>
-        <line x1="188" y1="206" x2="112" y2="322"/><line x1="188" y1="206" x2="264" y2="322"/>
-        <line x1="452" y1="206" x2="376" y2="322"/><line x1="452" y1="206" x2="528" y2="322"/>
-      </g>
-      <g fill="none" stroke="#F25C19" stroke-width="3" stroke-dasharray="8 8" class="art-dash">
-        <path d="M264 322 C308 260, 308 164, 320 128"/>
-        <path d="M376 322 C332 260, 332 164, 322 128"/>
-        <path d="M112 322 C110 264, 146 238, 166 224"/>
-      </g>
-      <g font-family="ui-monospace,Consolas,monospace" font-size="20" font-weight="700" text-anchor="middle">
-        <circle cx="320" cy="92" r="34" fill="#141414" class="art-pulse"/><text x="320" y="99" fill="#FFFFFF">40</text>
-        <circle cx="188" cy="206" r="29" fill="#F25C19"/><text x="188" y="213" fill="#FFFFFF">20</text>
-        <circle cx="452" cy="206" r="29" fill="#F25C19"/><text x="452" y="213" fill="#FFFFFF">60</text>
-        <circle cx="112" cy="322" r="25" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/><text x="112" y="329" fill="#141414">10</text>
-        <circle cx="264" cy="322" r="25" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/><text x="264" y="329" fill="#141414">30</text>
-        <circle cx="376" cy="322" r="25" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/><text x="376" y="329" fill="#141414">50</text>
-        <circle cx="528" cy="322" r="25" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/><text x="528" y="329" fill="#141414">70</text>
-      </g>
-    </svg>`,
+  projTree: () => `<span class="proj-logo-frame" style="background:#fff8ee"><img class="proj-logo-img" src="threaded-binary-tree-logo.jpg" alt="Threaded Binary Tree logo" width="1536" height="1024" decoding="async" /></span>`,
 
-  projLinkedList: () => `
-    <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
-      <rect width="640" height="420" fill="#EAEAE7"/>
-      <text x="54" y="92" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="700" fill="#5A5A58" letter-spacing="2">HEAD → DATA | NEXT → NULL</text>
-      <rect x="44" y="182" width="84" height="56" rx="28" fill="#141414"/>
-      <text x="86" y="216" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="700" fill="#FFFFFF">HEAD</text>
-      <path class="art-dash" d="M128 210 H164 M284 210 H320 M440 210 H476" stroke="#F25C19" stroke-width="4" stroke-dasharray="6 6"/>
-      <g class="art-float" transform="translate(164 156)">
-        <rect width="120" height="108" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
-        <line x1="74" y1="0" x2="74" y2="108" stroke="#141414" stroke-opacity="0.22" stroke-width="2"/>
-        <text x="37" y="64" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="28" font-weight="700" fill="#141414">12</text>
-        <circle cx="97" cy="54" r="8" fill="#F25C19"/>
-      </g>
-      <g class="art-float-alt" transform="translate(320 156)">
-        <rect width="120" height="108" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
-        <line x1="74" y1="0" x2="74" y2="108" stroke="#141414" stroke-opacity="0.22" stroke-width="2"/>
-        <text x="37" y="64" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="28" font-weight="700" fill="#141414">24</text>
-        <circle cx="97" cy="54" r="8" fill="#F25C19"/>
-      </g>
-      <rect x="476" y="172" width="118" height="76" rx="18" fill="#F25C19"/>
-      <text x="535" y="217" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="20" font-weight="700" fill="#FFFFFF">NULL</text>
-    </svg>`,
+  projLinkedList: () => `<span class="proj-logo-frame" style="background:#fcf8ef"><img class="proj-logo-img" src="linked-list-logo.jpg" alt="Linked List Implementation logo" width="1536" height="1024" decoding="async" /></span>`,
 
   projNetwork: () => `
     <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
