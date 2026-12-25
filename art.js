@@ -31,29 +31,7 @@ window.PORTFOLIO_ART = {
 
   projLinkedList: () => `<span class="proj-logo-frame" style="background:#fcf8ef"><img class="proj-logo-img" src="linked-list-logo.jpg" alt="Linked List Implementation logo" width="1536" height="1024" decoding="async" /></span>`,
 
-  projNetwork: () => `
-    <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
-      <rect width="640" height="420" fill="#E8E8E5"/>
-      <g stroke="#141414" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="8 8" class="art-dash">
-        <line x1="320" y1="112" x2="178" y2="226"/><line x1="320" y1="112" x2="462" y2="226"/>
-        <line x1="178" y1="226" x2="98" y2="334"/><line x1="178" y1="226" x2="258" y2="334"/>
-        <line x1="462" y1="226" x2="382" y2="334"/><line x1="462" y1="226" x2="542" y2="334"/>
-      </g>
-      <circle cx="320" cy="112" r="40" fill="#141414"/>
-      <text x="320" y="119" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="700" fill="#FFFFFF">R1</text>
-      <rect x="130" y="200" width="96" height="52" rx="14" fill="#F25C19"/>
-      <text x="178" y="232" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="700" fill="#FFFFFF">SW-A</text>
-      <rect x="414" y="200" width="96" height="52" rx="14" fill="#F25C19"/>
-      <text x="462" y="232" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="700" fill="#FFFFFF">SW-B</text>
-      <g fill="#FFFFFF" stroke="#141414" stroke-width="2.5">
-        <rect x="66" y="310" width="64" height="46" rx="10"/><rect x="226" y="310" width="64" height="46" rx="10"/>
-        <rect x="350" y="310" width="64" height="46" rx="10"/><rect x="510" y="310" width="64" height="46" rx="10"/>
-      </g>
-      <g font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#141414">
-        <text x="98" y="338">PC1</text><text x="258" y="338">PC2</text><text x="382" y="338">PC3</text><text x="542" y="338">PC4</text>
-      </g>
-      <circle class="art-pulse" cx="320" cy="60" r="8" fill="#F25C19"/>
-    </svg>`,
+  projNetwork: () => `<span class="proj-logo-frame" style="background:#fcf8ed"><img class="proj-logo-img" src="packet-tracer-network-logo.jpg" alt="Network Design in Packet Tracer logo" width="1536" height="1024" decoding="async" /></span>`,
 
   projSecurity: () => `
     <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
