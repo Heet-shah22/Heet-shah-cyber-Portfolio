@@ -260,121 +260,180 @@
      2. CONTINUOUSLY MOVING 3D EMBOSSED HEX RELIEF CANVAS (Hero Backdrop)
      ======================================================================== */
   function initHexReliefCanvas() {
-    const canvas = $("#heroHexCanvas");
+    const canvas = document.getElementById("heroHexCanvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    /* Irregular sculptural cluster of hexagons in normalized coordinates */
-    const hexes = [
-      { x: 0.08, y: 0.16, r: 96, depth: 1.0, phase: 0.0, recess: false },
-      { x: 0.21, y: 0.08, r: 58, depth: 0.5, phase: 1.2, recess: true },
-      { x: 0.19, y: 0.42, r: 78, depth: 0.85, phase: 2.1, recess: false },
-      { x: 0.06, y: 0.68, r: 86, depth: 0.9, phase: 3.4, recess: false },
-      { x: 0.29, y: 0.72, r: 62, depth: 0.65, phase: 4.0, recess: false },
-      { x: 0.36, y: 0.18, r: 72, depth: 0.8, phase: 0.7, recess: false },
-      { x: 0.50, y: 0.44, r: 126, depth: 1.15, phase: 1.8, recess: false },
-      { x: 0.47, y: 0.82, r: 74, depth: 0.6, phase: 2.9, recess: true },
-      { x: 0.66, y: 0.16, r: 68, depth: 0.75, phase: 4.5, recess: false },
-      { x: 0.72, y: 0.66, r: 92, depth: 0.95, phase: 1.1, recess: false },
-      { x: 0.85, y: 0.20, r: 108, depth: 1.05, phase: 2.6, recess: false },
-      { x: 0.94, y: 0.46, r: 74, depth: 0.8, phase: 3.8, recess: false },
-      { x: 0.89, y: 0.78, r: 88, depth: 0.9, phase: 0.4, recess: false },
-      { x: 0.76, y: 0.88, r: 54, depth: 0.5, phase: 5.1, recess: true }
-    ];
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const angle = 19 * Math.PI / 180;
+    const cos = Math.cos(angle), sin = Math.sin(angle);
+    const slope = -0.39;
+    const cells = [];
+    let width, height, radius, fog, lastFrame = 0, elapsed = 0, raf = 0;
+    let visible = true;
 
-    let w = 1024, h = 576, t = 0;
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width || window.innerWidth;
-      h = rect.height || window.innerHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener("resize", resize);
-
-    function traceHex(cx, cy, r) {
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const a = (Math.PI / 3) * i - Math.PI / 6;
-        const px = cx + Math.cos(a) * r;
-        const py = cy + Math.sin(a) * r;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
+    // All six corners of neighboring prisms share the same projection.
+    // The slight perspective makes the right side recede into the distance.
+    function project(u, v) {
+      const x = u * cos - v * sin;
+      const y = u * sin + v * cos;
+      const k = 1 / (1 + (0.17 * x - 0.055 * y) / Math.max(width, height));
+      return { x: width * 0.5 + k * x, y: height * 0.38 + k * y };
     }
 
-    function drawFrame() {
-      if (activeView === "home") {
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "#F1F1F1";
-        ctx.fillRect(0, 0, w, h);
-
-        /* Slowly orbiting directional light vector creates living 3D relief */
-        const lx = Math.cos(t * 0.45);
-        const ly = Math.sin(t * 0.35) - 0.35;
-        const scaleFactor = Math.min(1.25, Math.max(0.75, w / 1024));
-
-        for (const hx of hexes) {
-          const bob = Math.sin(t * 0.9 + hx.phase) * 6;
-          const cx = hx.x * w + Math.cos(t * 0.4 + hx.phase) * 5;
-          const cy = hx.y * h + bob;
-          const breath = 1 + Math.sin(t * 0.75 + hx.phase) * 0.03;
-          const r = hx.r * scaleFactor * breath;
-          const elev = (6 + 10 * hx.depth + Math.sin(t * 0.8 + hx.phase) * 3) * (hx.recess ? -0.5 : 1);
-
-          /* Soft bottom-right ambient shadow moving with light */
-          ctx.save();
-          ctx.shadowColor = "rgba(0, 0, 0, 0.085)";
-          ctx.shadowBlur = Math.abs(elev) * 1.9 + 8;
-          ctx.shadowOffsetX = -lx * elev * 0.9;
-          ctx.shadowOffsetY = -ly * elev * 0.9 + 4;
-          traceHex(cx, cy, r);
-          const grad = ctx.createLinearGradient(
-            cx + lx * r, cy + ly * r,
-            cx - lx * r, cy - ly * r
-          );
-          if (hx.recess) {
-            grad.addColorStop(0, "#E2E2DF");
-            grad.addColorStop(1, "#F5F5F3");
-          } else {
-            grad.addColorStop(0, "#FFFFFF");
-            grad.addColorStop(0.55, "#EFEFED");
-            grad.addColorStop(1, "#E2E2DF");
-          }
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.restore();
-
-          /* Moving top highlight shadow pass */
-          ctx.save();
-          ctx.shadowColor = "rgba(255, 255, 255, 0.95)";
-          ctx.shadowBlur = Math.abs(elev) * 1.3 + 4;
-          ctx.shadowOffsetX = lx * elev * 0.65;
-          ctx.shadowOffsetY = ly * elev * 0.65;
-          traceHex(cx, cy, r);
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-          ctx.restore();
+    function buildSurface() {
+      cells.length = 0;
+      const pitch = Math.sqrt(3) * radius;
+      const reach = Math.ceil(Math.hypot(width, height) / (1.5 * radius)) + 2;
+      const corners = Array.from({ length: 6 }, (_, i) => ({
+        u: radius * Math.cos(i * Math.PI / 3),
+        v: radius * Math.sin(i * Math.PI / 3)
+      }));
+      const grid = new Map();
+      for (let col = -reach; col <= reach; col++) {
+        for (let row = -reach; row <= reach; row++) {
+          const u = (1.5 * col + 0.25) * radius;
+          const v = (row + (col & 1) / 2) * pitch;
+          const { x, y } = project(u, v);
+          if (x < -2.1 * radius || x > width + 1.6 * radius ||
+              y < -1.6 * radius || y > height * 0.9 + 2 * radius) continue;
+          const points = corners.map(c => project(u + c.u, v + c.v));
+          const face = new Path2D();
+          points.forEach((p, i) => i ? face.lineTo(p.x, p.y) : face.moveTo(p.x, p.y));
+          face.closePath();
+          const cell = {
+            x, y, col, row, points, face, rise: 0,
+            a: u / radius * 0.84 + v / radius * 0.43,
+            b: v / radius * 1.21 - u / radius * 0.32,
+            c: Math.sin(col * 35.32 + row * 91.43) * 23,
+            base: 231 + 10 * x / width - 2 * y / height,
+            rim: x < width * 0.58 ? "rgba(255,255,255,0.57)" : "rgba(202,202,202,0.33)"
+          };
+          cells.push(cell);
+          grid.set(col + "," + row, cell);
         }
-
-        /* Soft light sweep passing across relief */
-        const sweepX = ((Math.sin(t * 0.28) + 1) / 2) * w;
-        const sg = ctx.createRadialGradient(sweepX, h * 0.35, 20, sweepX, h * 0.35, w * 0.45);
-        sg.addColorStop(0, "rgba(255, 255, 255, 0.24)");
-        sg.addColorStop(1, "rgba(255, 255, 255, 0)");
-        ctx.fillStyle = sg;
-        ctx.fillRect(0, 0, w, h);
-
-        if (!prefersReduced) t += 0.016;
       }
-
-      if (!prefersReduced) requestAnimationFrame(drawFrame);
+      // Back-to-front order stays fixed while the heights change.
+      cells.sort((a, b) => (a.x - b.x) + slope * (a.y - b.y));
+      for (const tile of cells) {
+        const { points, col, row } = tile;
+        const j = col & 1;
+        const offsets = [[1,j], [0,1], [-1,j], [-1,j-1], [0,-1], [1,j-1]];
+        tile.edges = points.map((p, i) => {
+          const q = points[(i + 1) % 6];
+          const len = Math.hypot(q.x - p.x, q.y - p.y);
+          const nx = (q.y - p.y) / len, ny = (p.x - q.x) / len;
+          const [dc, dr] = offsets[i];
+          const neighbor = grid.get((col + dc) + "," + (row + dr));
+          const projection = nx + slope * ny;
+          return { p, q, nx, ny, neighbor, projection };
+        });
+      }
     }
-    drawFrame();
+
+    function paint(t) {
+      ctx.fillStyle = "#e6e6e6";
+      ctx.fillRect(0, 0, width, height);
+      // Related waves move across the surface, with a quieter local ripple.
+      for (const tile of cells) {
+        const wave = 0.42 * Math.sin(tile.a - t * 0.79)
+                   + 0.29 * Math.sin(tile.b + t * 0.63)
+                   + 0.29 * Math.sin(tile.c + t * 0.95);
+        tile.rise = radius * (0.36 + 0.35 * wave);
+      }
+      for (const tile of cells) {
+        const dx = tile.rise, dy = dx * slope;
+        // Draw the sides before the top. The next column covers the buried
+        // part of each side so no gaps open as the wave passes.
+        for (const {p, q, projection, ny} of tile.edges) {
+          if (projection >= 0) continue;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.lineTo(q.x + dx, q.y + dy);
+          ctx.lineTo(p.x + dx, p.y + dy);
+          ctx.closePath();
+          ctx.fillStyle = ny > 0.8 ? "#e1e1e1" : ny > 0 ? "#dedede" : "#e4e4e4";
+          ctx.fill();
+        }
+        ctx.save();
+        ctx.translate(dx, dy);
+        const tone = Math.round(tile.base + 11 * (dx / radius - 0.28));
+        ctx.fillStyle = "rgb(" + tone + "," + tone + "," + tone + ")";
+        ctx.fill(tile.face);
+        ctx.save();
+        ctx.clip(tile.face);
+        // A higher neighbor softly shades just the adjacent edge.
+        for (const {p, nx, ny, neighbor, projection} of tile.edges) {
+          if (!neighbor || projection >= 0) continue;
+          const depth = (neighbor.rise - dx) * -projection;
+          if (depth <= 1) continue;
+          const spread = 4 + depth * 1.7;
+          const shade = ctx.createLinearGradient(p.x, p.y, p.x - nx * spread, p.y - ny * spread);
+          shade.addColorStop(0, "rgba(43,44,49," + Math.min(0.084, depth / radius * 0.25) + ")");
+          shade.addColorStop(0.5, "rgba(43,44,49," + Math.min(0.020, depth / radius * 0.06) + ")");
+          shade.addColorStop(1, "rgba(43,44,49,0)");
+          ctx.fillStyle = shade;
+          ctx.fillRect(tile.x - 1.4 * radius, tile.y - 1.4 * radius, 2.8 * radius, 2.8 * radius);
+        }
+        ctx.restore();
+        ctx.lineWidth = 0.75;
+        ctx.strokeStyle = tile.rim;
+        ctx.stroke(tile.face);
+        ctx.restore();
+      }
+      ctx.fillStyle = fog;
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2,
+        Math.sqrt(3600000 / (rect.width * rect.height)));
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+      radius = 1.15 * Math.max(38, width / 23.2);
+      buildSurface();
+      fog = ctx.createLinearGradient(0, 0, 0, height);
+      fog.addColorStop(0, "rgba(235,235,235,0.13)");
+      fog.addColorStop(0.24, "rgba(235,235,235,0.28)");
+      fog.addColorStop(0.50, "rgba(235,235,235,0.69)");
+      fog.addColorStop(0.72, "rgba(237,237,237,0.91)");
+      fog.addColorStop(0.87, "#eeeeee");
+      fog.addColorStop(1, "#f1f1f1");
+      paint(elapsed);
+    }
+
+    function frame(now) {
+      if (!lastFrame || now - lastFrame >= 1000 / 30 - 1) {
+        if (lastFrame) elapsed += Math.min(0.1, (now - lastFrame) / 1000);
+        lastFrame = now;
+        if (width) paint(elapsed);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function sync() {
+      cancelAnimationFrame(raf);
+      lastFrame = 0;
+      if (visible && !document.hidden && !motion.matches) raf = requestAnimationFrame(frame);
+    }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(canvas);
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+    else window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener?.("change", sync);
+    resize();
+    sync();
   }
 
   /* ========================================================================
