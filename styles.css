@@ -752,7 +752,18 @@ code {
   100% { transform: translateX(130%); }
 }
 .work-card-img svg { width: 100%; height: auto; transition: transform 0.5s var(--ease-out); }
-.work-card:hover .work-card-img svg { transform: scale(1.045); }
+.work-card-img .proj-logo-img { transition: transform 0.5s var(--ease-out); }
+.work-card:hover .work-card-img svg,
+.work-card:hover .work-card-img .proj-logo-img { transform: scale(1.045); }
+.proj-logo-frame {
+  display: grid; place-items: center;
+  width: 100%; aspect-ratio: 640 / 420;
+  background: #03081b; overflow: hidden;
+}
+.proj-logo-img {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; object-position: center center;
+}
 
 .work-card-meta { display: flex; justify-content: space-between; padding: 0 6px 6px; }
 .work-cat { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); }
