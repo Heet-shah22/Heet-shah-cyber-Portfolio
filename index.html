@@ -5,7 +5,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F1F1F1" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    // Resolve the theme before painting, including when storage is unavailable.
+    (() => {
+      const key = "heet-portfolio-theme";
+      const system = window.matchMedia("(prefers-color-scheme: dark)");
+      const root = document.documentElement;
+      const tint = document.querySelector('meta[name="theme-color"]');
+      const valid = value => value === "light" || value === "dark";
+      let choice = null;
+      try { choice = localStorage.getItem(key); } catch {}
+
+      function render() {
+        const isDark = valid(choice) ? choice === "dark" : system.matches;
+        const theme = isDark ? "dark" : "light";
+        if (root.dataset.theme !== theme) {
+          root.dataset.theme = theme;
+          tint.content = isDark ? "#101113" : "#F1F1F1";
+          document.dispatchEvent(new Event("themechange"));
+        }
+        const button = document.getElementById("themeToggle");
+        if (button) {
+          button.setAttribute("aria-checked", String(isDark));
+          button.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+        }
+      }
+
+      render();
+      document.addEventListener("DOMContentLoaded", () => {
+        render();
+        document.getElementById("themeToggle").addEventListener("click", () => {
+          choice = root.dataset.theme === "dark" ? "light" : "dark";
+          render();
+          try { localStorage.setItem(key, choice); } catch {}
+        });
+      }, { once: true });
+      system.addEventListener?.("change", render);
+      window.addEventListener("storage", event => {
+        if (event.key === key || event.key === null) {
+          choice = event.newValue;
+          render();
+        }
+      });
+    })();
+  </script>
   <title>Heet Shah — Cyber Security &amp; Forensics Portfolio</title>
   <meta name="description"
     content="Personal portfolio of Heet Shah — B.Tech CSE (Cyber Security & Forensics) student at MIT World Peace University, Pune (2024–2028). Explore cybersecurity, digital forensics, networking, web applications, and projects." />
@@ -86,7 +130,23 @@
         <span class="strip-dot" aria-hidden="true"></span>
         <span>Heet Shah</span>
       </button>
-      <span class="strip-caption">MIT-WPU, Pune · 2024–2028</span>
+      <div class="strip-actions">
+        <span class="strip-caption">MIT-WPU, Pune <span class="strip-year">2024–2028</span></span>
+        <button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false">
+          Dark mode
+          <span class="theme-track" aria-hidden="true">
+            <span class="theme-thumb">
+              <svg class="theme-moon" viewBox="0 0 24 24">
+                <path d="M20.8 14.7A9.2 9.2 0 0 1 9.3 3.2 9.2 9.2 0 1 0 20.8 14.7Z" />
+              </svg>
+              <svg class="theme-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 1.5v2.4M12 20.1v2.4M1.5 12h2.4M20.1 12h2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" />
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 

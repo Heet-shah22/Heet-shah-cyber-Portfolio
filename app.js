@@ -38,15 +38,13 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, ms);
   }
 
-  function moveSlider(sliderEl, containerEl, targetEl) {
-    if (!sliderEl || !containerEl || !targetEl) return;
-    const cs = getComputedStyle(containerEl);
-    const bl = parseFloat(cs.borderLeftWidth) || 0;
-    const cr = containerEl.getBoundingClientRect();
-    const tr = targetEl.getBoundingClientRect();
+  function moveSlider(sliderEl, targetEl) {
+    if (!sliderEl || !targetEl) return;
+    // The selected category can be on any row of the mobile filter grid.
+    sliderEl.style.width = `${targetEl.offsetWidth}px`;
+    sliderEl.style.height = `${targetEl.offsetHeight}px`;
+    sliderEl.style.transform = `translate3d(${targetEl.offsetLeft}px, ${targetEl.offsetTop}px, 0)`;
     sliderEl.style.opacity = "1";
-    sliderEl.style.width = `${tr.width.toFixed(1)}px`;
-    sliderEl.style.transform = `translate3d(${(tr.left - cr.left - bl - 6).toFixed(1)}px, 0, 0)`;
   }
 
   /* Safe portrait img builder with fallback to HS SVG slot (never inspects bytes) */
@@ -272,6 +270,7 @@
     const cells = [];
     let width, height, radius, fog, lastFrame = 0, elapsed = 0, raf = 0;
     let visible = true;
+    let dark = false;
 
     // All six corners of neighboring prisms share the same projection.
     // The slight perspective makes the right side recede into the distance.
@@ -307,8 +306,9 @@
             a: u / radius * 0.84 + v / radius * 0.43,
             b: v / radius * 1.21 - u / radius * 0.32,
             c: Math.sin(col * 35.32 + row * 91.43) * 23,
-            base: 231 + 10 * x / width - 2 * y / height,
-            rim: x < width * 0.58 ? "rgba(255,255,255,0.57)" : "rgba(202,202,202,0.33)"
+            base: (dark ? 26 : 231) + 10 * x / width - 2 * y / height,
+            rim: dark ? "rgba(192,202,218,0.09)" :
+              x < width * 0.58 ? "rgba(255,255,255,0.57)" : "rgba(202,202,202,0.33)"
           };
           cells.push(cell);
           grid.set(col + "," + row, cell);
@@ -333,7 +333,7 @@
     }
 
     function paint(t) {
-      ctx.fillStyle = "#e6e6e6";
+      ctx.fillStyle = dark ? "#131416" : "#e6e6e6";
       ctx.fillRect(0, 0, width, height);
       // Related waves move across the surface, with a quieter local ripple.
       for (const tile of cells) {
@@ -354,13 +354,15 @@
           ctx.lineTo(q.x + dx, q.y + dy);
           ctx.lineTo(p.x + dx, p.y + dy);
           ctx.closePath();
-          ctx.fillStyle = ny > 0.8 ? "#e1e1e1" : ny > 0 ? "#dedede" : "#e4e4e4";
+          ctx.fillStyle = dark
+            ? (ny > 0.8 ? "#141518" : ny > 0 ? "#101113" : "#191b1e")
+            : (ny > 0.8 ? "#e1e1e1" : ny > 0 ? "#dedede" : "#e4e4e4");
           ctx.fill();
         }
         ctx.save();
         ctx.translate(dx, dy);
         const tone = Math.round(tile.base + 11 * (dx / radius - 0.28));
-        ctx.fillStyle = "rgb(" + tone + "," + tone + "," + tone + ")";
+        ctx.fillStyle = dark ? `rgb(${tone},${tone + 2},${tone + 5})` : `rgb(${tone},${tone},${tone})`;
         ctx.fill(tile.face);
         ctx.save();
         ctx.clip(tile.face);
@@ -371,9 +373,11 @@
           if (depth <= 1) continue;
           const spread = 4 + depth * 1.7;
           const shade = ctx.createLinearGradient(p.x, p.y, p.x - nx * spread, p.y - ny * spread);
-          shade.addColorStop(0, "rgba(43,44,49," + Math.min(0.084, depth / radius * 0.25) + ")");
-          shade.addColorStop(0.5, "rgba(43,44,49," + Math.min(0.020, depth / radius * 0.06) + ")");
-          shade.addColorStop(1, "rgba(43,44,49,0)");
+          const shadow = dark ? "rgba(0,0,0," : "rgba(43,44,49,";
+          const strength = dark ? 3 : 1;
+          shade.addColorStop(0, shadow + strength * Math.min(0.084, depth / radius * 0.25) + ")");
+          shade.addColorStop(0.5, shadow + strength * Math.min(0.020, depth / radius * 0.06) + ")");
+          shade.addColorStop(1, shadow + "0)");
           ctx.fillStyle = shade;
           ctx.fillRect(tile.x - 1.4 * radius, tile.y - 1.4 * radius, 2.8 * radius, 2.8 * radius);
         }
@@ -398,14 +402,15 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
       radius = 1.15 * Math.max(38, width / 23.2);
+      dark = document.documentElement.dataset.theme === "dark";
       buildSurface();
       fog = ctx.createLinearGradient(0, 0, 0, height);
-      fog.addColorStop(0, "rgba(235,235,235,0.13)");
-      fog.addColorStop(0.24, "rgba(235,235,235,0.28)");
-      fog.addColorStop(0.50, "rgba(235,235,235,0.69)");
-      fog.addColorStop(0.72, "rgba(237,237,237,0.91)");
-      fog.addColorStop(0.87, "#eeeeee");
-      fog.addColorStop(1, "#f1f1f1");
+      fog.addColorStop(0, dark ? "rgba(16,17,19,.14)" : "rgba(235,235,235,0.13)");
+      fog.addColorStop(0.24, dark ? "rgba(16,17,19,.29)" : "rgba(235,235,235,0.28)");
+      fog.addColorStop(0.50, dark ? "rgba(16,17,19,.62)" : "rgba(235,235,235,0.69)");
+      fog.addColorStop(0.72, dark ? "rgba(16,17,19,.90)" : "rgba(237,237,237,0.91)");
+      fog.addColorStop(0.87, dark ? "#111214" : "#eeeeee");
+      fog.addColorStop(1, dark ? "#101113" : "#f1f1f1");
       paint(elapsed);
     }
 
@@ -430,6 +435,7 @@
     }
     if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
     else window.addEventListener("resize", resize);
+    document.addEventListener("themechange", resize);
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener?.("change", sync);
     resize();
@@ -1152,7 +1158,7 @@
 
     function posFilterSlider() {
       const act = tabs.find((b) => b.dataset.filter === activeFilter);
-      if (act && !portView.hidden) moveSlider(sliderEl, tabsEl, act);
+      if (act && !portView.hidden) moveSlider(sliderEl, act);
     }
 
     function isValidLiveUrl(url) {
