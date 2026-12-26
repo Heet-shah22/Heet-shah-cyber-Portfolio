@@ -213,25 +213,19 @@
       </div>
     </section>
 
-    <!-- REVIEWS: Star-card masonry with clearly marked editable placeholders -->
-    <section class="section reviews-section" id="reviews" aria-labelledby="reviewsHeading">
+    <!-- The overview and the video stack both use PORTFOLIO_DATA.skills. -->
+    <section class="section overview-section" id="overview" aria-labelledby="overviewHeading">
       <div class="container">
-        <div class="reviews-header reveal">
+        <div class="overview-header reveal">
           <span class="eyebrow eyebrow-center">
             <span class="eyebrow-bar" aria-hidden="true"></span>
-            Feedback · Editable Placeholder Slots
+            My toolkit
           </span>
-          <h2 class="section-title" id="reviewsHeading">
-            Reviews &amp; <span>notes</span>
-          </h2>
-          <p class="section-lead" style="margin-inline:auto">
-            Styled after the reference’s star-card masonry—no testimonials or clients are invented. Replace these slots
-            in <code>portfolio/data.js</code> once you have verified feedback.
-          </p>
-          <div class="filter-tabs" id="reviewFilters" role="tablist" aria-label="Filter review slots"></div>
+          <h2 class="section-title" id="overviewHeading">Skills at a <span>glance</span></h2>
+          <div class="filter-tabs overview-filters" id="overviewFilters" role="group" aria-label="Filter skills by area"></div>
+          <span class="overview-status" id="overviewStatus" role="status" aria-atomic="true"></span>
         </div>
-
-        <div class="reviews-masonry" id="reviewsMasonry"></div>
+        <div class="overview-grid" id="overviewGrid"></div>
       </div>
     </section>
 
@@ -382,8 +376,8 @@
       <span class="dock-roll"><span>Portfolio</span><span aria-hidden="true">Portfolio</span></span>
       <svg class="dock-chevron" aria-hidden="true" viewBox="0 0 9 13"><path d="m2 2 4.5 4.5L2 11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg>
     </button>
-    <a href="#reviews" data-nav="reviews">
-      <span class="dock-roll"><span>Reviews</span><span aria-hidden="true">Reviews</span></span>
+    <a href="#overview" data-nav="overview">
+      <span class="dock-roll"><span>Overview</span><span aria-hidden="true">Overview</span></span>
     </a>
     <a href="#contact" data-nav="contact" class="pill-contact">
       <span class="dock-roll"><span>Contact me</span><span aria-hidden="true">Hello, it's me</span></span>

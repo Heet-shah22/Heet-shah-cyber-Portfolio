@@ -515,7 +515,7 @@
   }
 
   /* ========================================================================
-     4. PROFILE, SKILLS STACK, REVIEWS MASONRY & PORTFOLIO VIEW
+     4. PROFILE, SKILLS STACK, SKILL OVERVIEW & PORTFOLIO VIEW
      ======================================================================== */
   function hydrateProfile() {
     const p = DATA.profile;
@@ -567,6 +567,17 @@
 
   let updateSkillsFrame = () => {};
 
+  function skillContent(s) {
+    return `
+        <div class="skill-card-head">
+          <span class="skill-num">${esc(s.number)}</span>
+          <span class="skill-badge">${esc(s.badge)}</span>
+        </div>
+        <h3>${esc(s.title)}</h3>
+        <p>${esc(s.summary)}</p>
+        <div class="skill-tags">${s.tags.map((t) => `<span class="skill-tag">${esc(t)}</span>`).join("")}</div>`;
+  }
+
   function initSkillsStack() {
     const stackEl = $("#skillsStack");
     const counterEl = $("#visualCounter");
@@ -578,13 +589,7 @@
       .map(
         (s, i) => `
       <article class="skill-card ${i === 0 ? "is-active" : ""}" style="--card-idx:${i}" data-skill-idx="${i}" tabindex="0" role="button" aria-label="${esc(s.title)}">
-        <div class="skill-card-head">
-          <span class="skill-num">${esc(s.number)}</span>
-          <span class="skill-badge">${esc(s.badge)}</span>
-        </div>
-        <h3>${esc(s.title)}</h3>
-        <p>${esc(s.summary)}</p>
-        <div class="skill-tags">${s.tags.map((t) => `<span class="skill-tag">${esc(t)}</span>`).join("")}</div>
+        ${skillContent(s)}
       </article>`
       )
       .join("");
@@ -652,43 +657,33 @@
     };
   }
 
-  function initReviews() {
-    const filtersEl = $("#reviewFilters");
-    const masonryEl = $("#reviewsMasonry");
-    let activeRev = "all";
+  function initSkillOverview() {
+    const filters = $("#overviewFilters");
+    const grid = $("#overviewGrid");
+    const status = $("#overviewStatus");
 
-    filtersEl.innerHTML = DATA.reviewFilters
-      .map((f) => `<button type="button" class="filter-tab ${f.id === activeRev ? "is-active" : ""}" style="${f.id === activeRev ? "background:var(--pill);color:#fff" : ""}" data-rf="${esc(f.id)}">${esc(f.label)}</button>`)
-      .join("");
+    filters.innerHTML = DATA.skillFilters.map((area) =>
+      `<button type="button" class="filter-tab" data-area="${esc(area.id)}" aria-controls="overviewGrid">${esc(area.label)}</button>`
+    ).join("");
+    const buttons = $$("button", filters);
 
-    function render(group) {
-      activeRev = group;
-      $$("[data-rf]", filtersEl).forEach((b) => {
-        const on = b.dataset.rf === group;
-        b.classList.toggle("is-active", on);
-        b.style.background = on ? "var(--pill)" : "transparent";
-        b.style.color = on ? "#fff" : "";
+    function showArea(id) {
+      const visible = DATA.skills.filter((s) => id === "all" || s.area === id);
+      buttons.forEach((button) => {
+        const active = button.dataset.area === id;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
       });
-      const list = group === "all" ? DATA.reviews : DATA.reviews.filter((r) => r.group === group);
-      masonryEl.innerHTML = list
-        .map(
-          (r) => `
-        <article class="review-card ${r.tall ? "is-tall" : ""}">
-          <div class="review-stars" aria-label="${r.stars} out of 5 stars placeholder">${"★".repeat(r.stars)}</div>
-          <p class="review-quote">“${esc(r.quote)}”</p>
-          <div class="review-meta">
-            <div>
-              <strong>${esc(r.author)}</strong>
-              <span>${esc(r.role)}</span>
-            </div>
-            <span class="review-tag">Editable</span>
-          </div>
-        </article>`
-        )
-        .join("");
+      grid.innerHTML = visible.map((s) =>
+        `<article class="overview-card">${skillContent(s)}</article>`
+      ).join("");
+      status.textContent = `Showing ${visible.length} of ${DATA.skills.length} skills`;
     }
-    $$("[data-rf]", filtersEl).forEach((b) => b.addEventListener("click", () => render(b.dataset.rf)));
-    render("all");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => showArea(button.dataset.area));
+    });
+    showArea("all");
   }
 
   /* ========================================================================
@@ -1116,7 +1111,7 @@
         (entries) => entries.forEach((en) => { if (activeView === "home" && en.isIntersecting) syncHomeDock(en.target.id); }),
         { rootMargin: "-38% 0px -48% 0px" }
       );
-      ["hero", "skills", "about", "reviews", "contact"].forEach((id) => {
+      ["hero", "skills", "about", "overview", "contact"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) navObs.observe(el);
       });
@@ -1551,7 +1546,7 @@
   initHexReliefCanvas();
   initSkillsStack();
   initCyberVideo();
-  initReviews();
+  initSkillOverview();
   initPortfolioView();
   initModalsAndContact();
   initScrollMotion();

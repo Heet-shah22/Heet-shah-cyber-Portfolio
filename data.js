@@ -6,9 +6,7 @@
    Accuracy & honesty rules:
    - Personal identity, university, degree, dates, and familiar coursework
      topics reflect Heet Shah accurately.
-   - Reference skill category labels and review masonry cards include clearly
-     labeled editable sample copy—do NOT treat sample labels as verified
-     professional achievements or real testimonials.
+   - Edit each skill once to update both the stack and the overview.
    - Replace `url: ""` and set `isPlaceholder: false` to activate a real link.
    ========================================================================== */
 
@@ -49,8 +47,7 @@ window.PORTFOLIO_DATA = {
     aboutLead:
       "I’m Heet Shah, a B.Tech Computer Science and Engineering student specializing in Cyber Security and Forensics at MIT World Peace University, Pune (2024–2028).",
     aboutParagraphs: [
-      "My core academic interests are cybersecurity, programming, and computer networks. I practice through coursework—building familiarity with C, C++, Python, Java, data structures, algorithms, OOP, networking fundamentals, VS Code, GitHub, and Cisco Packet Tracer.",
-      "This portfolio mirrors the requested visual structure while keeping personal claims honest: skill labels marked as sample copy, future review slots, and project drafts are all clearly editable inside portfolio/data.js."
+      "My core academic interests are cybersecurity, programming, and computer networks. I practice through coursework—building familiarity with C, C++, Python, Java, data structures, algorithms, OOP, networking fundamentals, VS Code, GitHub, and Cisco Packet Tracer."
     ],
     tools: [
       "C",
@@ -93,6 +90,7 @@ window.PORTFOLIO_DATA = {
   skills: [
     {
       number: "01",
+      area: "security",
       title: "Cybersecurity",
       badge: "Core Specialization",
       summary:
@@ -103,6 +101,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       number: "02",
+      area: "security",
       title: "Digital Forensics",
       badge: "Academic Focus",
       summary:
@@ -113,6 +112,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       number: "03",
+      area: "development",
       title: "Web Development",
       badge: "Applied Development",
       summary:
@@ -123,6 +123,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       number: "04",
+      area: "security",
       title: "Computer Networking",
       badge: "Network Fundamentals",
       summary:
@@ -133,6 +134,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       number: "05",
+      area: "development",
       title: "Programming & Development",
       badge: "Technical Skills",
       summary:
@@ -143,6 +145,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       number: "06",
+      area: "analysis",
       title: "Data Structures & Algorithms",
       badge: "Computational Thinking",
       summary:
@@ -153,6 +156,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       number: "07",
+      area: "development",
       title: "AI-Assisted Development",
       badge: "Development Workflow",
       summary:
@@ -163,6 +167,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       number: "08",
+      area: "analysis",
       title: "Research & Analysis",
       badge: "Analytical Skills",
       summary:
@@ -173,6 +178,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       number: "09",
+      area: "analysis",
       title: "Technical Communication",
       badge: "Communication Skills",
       summary:
@@ -183,69 +189,11 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  /* Clearly marked editable Review placeholder slots — NO fake clients or testimonials */
-  reviewFilters: [
-    { id: "all", label: "All Slots" },
-    { id: "peer", label: "Peer Notes" },
-    { id: "mentor", label: "Mentor Slots" },
-    { id: "project", label: "Project Feedback" }
-  ],
-
-  reviews: [
-    {
-      id: "rev-01",
-      group: "peer",
-      stars: 5,
-      quote: "Editable placeholder slot — replace with a real, verified note from a classmate or teammate who reviewed your work.",
-      author: "Placeholder Reviewer 01",
-      role: "Editable Peer Role · data.js",
-      tall: false
-    },
-    {
-      id: "rev-02",
-      group: "mentor",
-      stars: 5,
-      quote: "No testimonials are fabricated in this build. Use this taller masonry card to add verified feedback from a faculty member, lab instructor, or mentor once permission is granted.",
-      author: "Placeholder Reviewer 02",
-      role: "Editable Mentor Slot · data.js",
-      tall: true
-    },
-    {
-      id: "rev-03",
-      group: "project",
-      stars: 5,
-      quote: "Replace with authentic feedback on a coursework repository, diagram, or collaborative lab exercise.",
-      author: "Placeholder Reviewer 03",
-      role: "Editable Project Feedback · data.js",
-      tall: false
-    },
-    {
-      id: "rev-04",
-      group: "peer",
-      stars: 5,
-      quote: "Keep this slot clearly marked as editable until you have a verified quote to share publicly.",
-      author: "Placeholder Reviewer 04",
-      role: "Editable Teammate Slot · data.js",
-      tall: true
-    },
-    {
-      id: "rev-05",
-      group: "project",
-      stars: 5,
-      quote: "Short editable feedback card matching the reference star-card masonry rhythm.",
-      author: "Placeholder Reviewer 05",
-      role: "Editable Feedback Slot · data.js",
-      tall: false
-    },
-    {
-      id: "rev-06",
-      group: "mentor",
-      stars: 5,
-      quote: "Future verified feedback slot—edit author, role, star count, and text inside portfolio/data.js.",
-      author: "Placeholder Reviewer 06",
-      role: "Editable Review Slot · data.js",
-      tall: false
-    }
+  skillFilters: [
+    { id: "all", label: "All Skills" },
+    { id: "security", label: "Security & Networks" },
+    { id: "development", label: "Development" },
+    { id: "analysis", label: "Analysis & Communication" }
   ],
 
   /* Portfolio View filter categories */
